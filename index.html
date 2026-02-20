@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario: El Contrato de Trabajo - FOL</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --light: #f4f7f6;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--light); color: var(--primary); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: var(--primary); }
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid transparent; transition: 0.3s; }
+        .options { list-style: none; padding: 0; }
+        .option { margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        
+        .question.error { border-left-color: var(--error); background-color: #fdf2f2; }
+        .question.correct { border-left-color: var(--success); background-color: #f0fdf4; }
+        .correct-answer-text { color: var(--success); font-weight: bold; margin-top: 10px; display: none; padding: 10px; background: #e8f5e9; border-radius: 5px; border: 1px solid #c8e6c9;}
+        
+        .btn { display: block; width: 100%; padding: 15px; background: var(--secondary); color: white; border: none; border-radius: 5px; font-size: 1.1rem; cursor: pointer; margin-top: 10px; }
+        .btn:hover { background: #2980b9; }
+        .btn:disabled { background: #95a5a6; cursor: not-allowed; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #219653; }
+        .btn-warning { background: #e67e22; }
+        .btn-warning:hover { background: #d35400; }
+        
+        #studentInfo { margin-bottom: 20px; display: none; text-align: center; }
+        #studentName { padding: 10px; width: 80%; font-size: 1rem; margin-bottom: 10px; }
+        #actions { margin-top: 20px; text-align: center; display: none; }
+        .feedback-msg { background-color: #fff3cd; color: #856404; padding: 10px; border-radius: 5px; margin-bottom: 20px; display: none; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="informePDF">
+    <h1>📝 Test: Contratos de Trabajo</h1>
+    <p style="text-align:center">Itinerario Personal para la Empleabilidad I</p>
+    
+    <div id="informeAlumno" style="display:none; text-align:center; font-size:1.2rem; font-weight:bold; margin-bottom:20px; color:var(--primary);"></div>
+    <div id="feedback" class="feedback-msg"></div>
+    <hr>
+    
+    <form id="quizForm">
+        <div class="question" id="box-q1">
+            <p id="text-q1"><strong>1. ¿Cuáles son los elementos esenciales para que exista un contrato?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q1" value="a"> Título, Edad y Nacionalidad</li>
+                <li class="option"><input type="radio" name="q1" value="b"> Consentimiento, Objeto y Causa</li>
+                <li class="option"><input type="radio" name="q1" value="c"> Salario, Horario y Vacaciones</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q1">Solución correcta: Consentimiento, Objeto y Causa</div>
+        </div>
+
+        <div class="question" id="box-q2">
+            <p id="text-q2"><strong>2. ¿Qué requiere un menor de entre 16 y 18 años para trabajar si no está emancipado?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q2" value="a"> Solo su propio consentimiento</li>
+                <li class="option"><input type="radio" name="q2" value="b"> Título de grado medio obligatoriamente</li>
+                <li class="option"><input type="radio" name="q2" value="c"> Consentimiento de padres o tutores</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q2">Solución correcta: Consentimiento de padres o tutores</div>
+        </div>
+
+        <div class="question" id="box-q3">
+            <p id="text-q3"><strong>3. Si un contrato que debería ser escrito se hace verbal, se presume que es...</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q3" value="a"> Nulo de pleno derecho</li>
+                <li class="option"><input type="radio" name="q3" value="b"> Por tiempo indefinido</li>
+                <li class="option"><input type="radio" name="q3" value="c"> Un contrato de formación</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q3">Solución correcta: Por tiempo indefinido</div>
+        </div>
+
+        <div class="question" id="box-q4">
+            <p id="text-q4"><strong>4. ¿Cuál es el periodo de prueba máximo legal para técnicos titulados?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q4" value="a"> 2 meses</li>
+                <li class="option"><input type="radio" name="q4" value="b"> 3 meses</li>
+                <li class="option"><input type="radio" name="q4" value="c"> 6 meses</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q4">Solución correcta: 6 meses</div>
+        </div>
+
+        <div class="question" id="box-q5">
+            <p id="text-q5"><strong>5. ¿Qué contrato se usa para trabajos estacionales o de temporada?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q5" value="a"> Fijo-discontinuo</li>
+                <li class="option"><input type="radio" name="q5" value="b"> De sustitución</li>
+                <li class="option"><input type="radio" name="q5" value="c"> En alternancia</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q5">Solución correcta: Fijo-discontinuo</div>
+        </div>
+
+        <div class="question" id="box-q6">
+            <p id="text-q6"><strong>6. En un contrato de sustitución, el sustituto puede entrar para formarse...</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q6" value="a"> Máximo 15 días antes</li>
+                <li class="option"><input type="radio" name="q6" value="b"> 1 mes antes</li>
+                <li class="option"><input type="radio" name="q6" value="c"> No pueden coincidir en el puesto</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q6">Solución correcta: Máximo 15 días antes</div>
+        </div>
+
+        <div class="question" id="box-q7">
+            <p id="text-q7"><strong>7. ¿Cuándo se convierte un contrato temporal en indefinido por encadenamiento?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q7" value="a"> Más de 12 meses en 18 meses</li>
+                <li class="option"><input type="radio" name="q7" value="b"> Más de 18 meses en un periodo de 24 meses</li>
+                <li class="option"><input type="radio" name="q7" value="c"> Al tercer contrato consecutivo</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q7">Solución correcta: Más de 18 meses en un periodo de 24 meses</div>
+        </div>
+
+        <div class="question" id="box-q8">
+            <p id="text-q8"><strong>8. En el contrato de formación en alternancia (1er año), el trabajo efectivo no superará el...</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q8" value="a"> 50% de la jornada</li>
+                <li class="option"><input type="radio" name="q8" value="b"> 65% de la jornada</li>
+                <li class="option"><input type="radio" name="q8" value="c"> 75% de la jornada</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q8">Solución correcta: 65% de la jornada</div>
+        </div>
+
+        <div class="question" id="box-q9">
+            <p id="text-q9"><strong>9. ¿Qué titulación se requiere para un contrato de prácticas?</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q9" value="a"> Ninguna, es para estudiantes</li>
+                <li class="option"><input type="radio" name="q9" value="b"> Título universitario, FP o certificado profesionalidad</li>
+                <li class="option"><input type="radio" name="q9" value="c"> Solo título de Bachillerato</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q9">Solución correcta: Título universitario, FP o certificado profesionalidad</div>
+        </div>
+
+        <div class="question" id="box-q10">
+            <p id="text-q10"><strong>10. Empresas de 50+ trabajadores deben emplear a personas con discapacidad en un...</strong></p>
+            <ul class="options">
+                <li class="option"><input type="radio" name="q10" value="a"> 1% mínimo</li>
+                <li class="option"><input type="radio" name="q10" value="b"> 2% mínimo</li>
+                <li class="option"><input type="radio" name="q10" value="c"> 5% mínimo</li>
+            </ul>
+            <div class="correct-answer-text" id="ans-q10">Solución correcta: 2% mínimo</div>
+        </div>
+
+        <button type="button" id="submitBtn" class="btn" onclick="checkQuiz()">Corregir Cuestionario (Intento 1 de 3)</button>
+    </form>
+</div>
+
+<div class="container" id="actions" style="margin-top: 20px; background: transparent; box-shadow: none;">
+    <div id="studentInfo" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+        <h3>Paso Final Obligatorio</h3>
+        <p>Introduce tu nombre completo para generar el informe y enviarlo a la profesora.</p>
+        <input type="text" id="studentName" placeholder="Tu Nombre y Apellidos" required>
+        <button type="button" class="btn btn-warning" onclick="prepararEnvio()">✉️ 1. Enviar Resultados por Correo</button>
+    </div>
+    
+    <button type="button" id="btnPdf" class="btn btn-success" style="display:none;" onclick="generarPDF()">📄 2. Descargar Informe PDF (Opcional)</button>
+</div>
+
+<script>
+    let intentos = 0;
+    const maxIntentos = 3;
+    const respuestasCorrectas = { q1: "b", q2: "c", q3: "b", q4: "c", q5: "a", q6: "a", q7: "b", q8: "b", q9: "b", q10: "b" };
+    let finalScore = 0;
+    let reporteEmail = "";
+
+    function checkQuiz() {
+        intentos++;
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+        const feedback = document.getElementById('feedback');
+        const btn = document.getElementById('submitBtn');
+
+        document.querySelectorAll('.question').forEach(q => { q.classList.remove('error', 'correct'); });
+
+        for (let key in respuestasCorrectas) {
+            const userAns = formData.get(key);
+            const questionBox = document.getElementById('box-' + key);
+            
+            if (userAns === respuestasCorrectas[key]) {
+                score++;
+                questionBox.classList.add('correct');
+            } else {
+                questionBox.classList.add('error');
+            }
+        }
+
+        finalScore = score;
+
+        if (score === 10 || intentos >= maxIntentos) {
+            finalizarCuestionario();
+        } else {
+            feedback.style.display = 'block';
+            feedback.innerHTML = `Has acertado ${score} de 10. Revisa las preguntas en rojo. (Intento ${intentos} de ${maxIntentos})`;
+            btn.innerText = `Corregir Cuestionario (Intento ${intentos + 1} de ${maxIntentos})`;
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function finalizarCuestionario() {
+        const feedback = document.getElementById('feedback');
+        const btn = document.getElementById('submitBtn');
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        
+        // Bloquear cuestionario
+        inputs.forEach(input => input.disabled = true);
+        btn.style.display = 'none';
+
+        // Mostrar respuestas correctas en el DOM (para el PDF)
+        for (let key in respuestasCorrectas) {
+            document.getElementById(`ans-${key}`).style.display = 'block';
+        }
+
+        feedback.style.display = 'block';
+        feedback.style.backgroundColor = '#d4edda';
+        feedback.style.color = '#155724';
+        feedback.innerHTML = `Cuestionario cerrado. Puntuación final: ${finalScore} / 10. Por favor, realiza el envío obligatorio.`;
+
+        // Mostrar panel de envío
+        document.getElementById('actions').style.display = 'block';
+        document.getElementById('studentInfo').style.display = 'block';
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function prepararEnvio() {
+        const nombre = document.getElementById('studentName').value.trim();
+        if (!nombre) {
+            alert("Por favor, introduce tu nombre antes de enviar.");
+            return;
+        }
+
+        // Preparar el PDF visualmente
+        document.getElementById('informeAlumno').innerText = `Alumno/a: ${nombre} - Nota: ${finalScore}/10`;
+        document.getElementById('informeAlumno').style.display = 'block';
+        document.getElementById('studentInfo').style.display = 'none'; // Ocultar form tras enviar
+        document.getElementById('btnPdf').style.display = 'block'; // Mostrar botón PDF
+
+        // Construir cuerpo del correo con todo el informe
+        reporteEmail = `INFORME DEL CUESTIONARIO FOL\nAlumno/a: ${nombre}\nNota Final: ${finalScore} / 10\nIntentos utilizados: ${intentos} de ${maxIntentos}\n\n`;
+        reporteEmail += `El alumno debe adjuntar el PDF generado a este correo si lo requiere la profesora.\n\n`;
+        
+        const email = "Aulaapoyo2020@gmail.com";
+        const subject = encodeURIComponent(`Cuestionario FOL - ${nombre} - Nota: ${finalScore}`);
+        const body = encodeURIComponent(reporteEmail);
+        
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+
+    function generarPDF() {
+        const element = document.getElementById('informePDF');
+        const opt = {
+            margin:       10,
+            filename:     'Cuestionario_FOL_Corregido.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>
